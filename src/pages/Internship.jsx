@@ -91,7 +91,7 @@ function ClientCard({ client, number }) {
 export default function Internship() {
   const facts = [
     ['Role', internship.role],
-    ['Company', internship.company],
+    ['Company', internship.company, internship.companyUrl],
     ['Period', internship.period],
     ['Websites handled', `${clients.length} client sites`],
   ]
@@ -107,10 +107,23 @@ export default function Internship() {
       <div className="bg-paper pb-16 sm:pb-[88px]">
         <Container>
           <dl className="card-grid">
-            {facts.map(([term, value]) => (
+            {facts.map(([term, value, href]) => (
               <Card key={term}>
                 <dt className="label-mono">{term}</dt>
-                <dd className="mt-2 font-medium text-ink">{value}</dd>
+                <dd className="mt-2 font-medium text-ink">
+                  {href ? (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-line underline-offset-4 transition-colors duration-200 hover:text-accent hover:decoration-accent"
+                    >
+                      {value}{'\u00a0'}↗
+                    </a>
+                  ) : (
+                    value
+                  )}
+                </dd>
               </Card>
             ))}
           </dl>

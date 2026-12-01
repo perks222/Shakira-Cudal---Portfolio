@@ -2,6 +2,7 @@
 export const internship = {
   role: 'IT & Software Quality Assurance Intern',
   company: 'Designblue Philippines Inc.',
+  companyUrl: 'https://designbluemanila.com/',
   period: 'Aug 2026 – Nov 2026',
 }
 
