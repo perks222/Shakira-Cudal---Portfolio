@@ -1,1 +1,19 @@
 @import "tailwindcss";
+
+/* Brand palette: warm clay & sand.
+   Use as Tailwind classes, e.g. bg-sand, text-espresso, text-clay, border-line. */
+@theme {
+  --color-sand: #f5f1ea;      /* page background */
+  --color-linen: #ece5d8;     /* cards, surfaces */
+  --color-line: #ddd3c3;      /* borders, dividers */
+  --color-espresso: #2b2420;  /* main text */
+  --color-taupe: #7a6e62;     /* secondary text */
+  --color-clay: #a0522d;      /* accent: links, buttons */
+  --color-clay-dark: #82411f; /* accent hover */
+}
+
+@layer base {
+  html {
+    @apply bg-sand text-espresso antialiased;
+  }
+}
