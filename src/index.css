@@ -13,6 +13,7 @@
   --color-taupe: #6f6357;     /* secondary text */
   --color-clay: #a0522d;      /* accent: links, buttons */
   --color-clay-dark: #82411f; /* accent hover */
+  --color-clay-light: #d99a6c; /* accent on dark backgrounds */
 
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;

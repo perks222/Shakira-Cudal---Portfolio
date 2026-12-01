@@ -6,6 +6,7 @@ import Internship from './pages/Internship.jsx'
 import AcademicWork from './pages/AcademicWork.jsx'
 import Reflections from './pages/Reflections.jsx'
 import Experiential from './pages/Experiential.jsx'
+import Contact from './pages/Contact.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="academic-work" element={<AcademicWork />} />
         <Route path="reflections" element={<Reflections />} />
         <Route path="experiential" element={<Experiential />} />
+        <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

@@ -6,4 +6,5 @@ export const navLinks = [
   { to: '/academic-work', label: 'Academic Work' },
   { to: '/reflections', label: 'Reflections' },
   { to: '/experiential', label: 'Experiential' },
+  { to: '/contact', label: 'Contact' },
 ]

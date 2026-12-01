@@ -4,7 +4,7 @@ import { navLinks } from '../../routes.js'
 import { profile } from '../../data/profile.js'
 import Container from '../ui/Container.jsx'
 
-const pageLinks = navLinks.filter((link) => link.to !== '/')
+const pageLinks = navLinks.filter((link) => link.to !== '/' && link.to !== '/contact')
 
 const linkClass = ({ isActive }) =>
   `transition-colors hover:text-espresso ${
@@ -28,6 +28,16 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <NavLink
+            to="/contact"
+            className={({ isActive }) =>
+              `rounded-full px-4 py-1.5 transition-colors ${
+                isActive ? 'bg-clay text-sand' : 'bg-espresso text-sand hover:bg-clay'
+              }`
+            }
+          >
+            Contact
+          </NavLink>
         </nav>
 
         <button
