@@ -48,11 +48,10 @@ function Project({ project, number }) {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              {project.live && <Button href={project.live}>View live site ↗</Button>}
-              {project.repo && (
-                <Button href={project.repo} variant={project.live ? 'secondary' : 'primary'}>
-                  View code on GitHub ↗
-                </Button>
+              {project.live ? (
+                <Button href={project.live}>Visit website ↗</Button>
+              ) : (
+                project.repo && <Button href={project.repo}>View code on GitHub ↗</Button>
               )}
             </div>
           </div>

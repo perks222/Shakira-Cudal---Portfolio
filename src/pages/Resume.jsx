@@ -51,10 +51,7 @@ export default function Resume() {
             </li>
           </ul>
           <div className="mt-8 flex flex-wrap gap-3 print:hidden">
-            <Button href={profile.resumeUrl}>Open PDF version</Button>
-            <Button variant="secondary" onClick={() => window.print()}>
-              Print / Save as PDF
-            </Button>
+            <Button href={profile.resumeUrl}>Open PDF version ↗</Button>
           </div>
         </Container>
       </header>

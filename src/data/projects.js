@@ -1,5 +1,5 @@
 // Exemplary Academic Work (/academic-work).
-// `live`: add the deployed URL (e.g. Vercel) when available.
+// `live`: deployed URL. When set, the page links to the website instead of GitHub.
 // `image`: add a screenshot path from public/images/projects/.
 export const projects = [
   {
@@ -29,7 +29,7 @@ export const projects = [
       'Built an automated answer checker that compares results against expected output, validated with a Playwright end-to-end suite in CI.',
     ],
     repo: 'https://github.com/perks222/SQL-Playground',
-    live: null,
+    live: 'https://thesqlbuddy.vercel.app/',
     image: '/images/projects/sql-buddy.jpg',
   },
   {
@@ -44,8 +44,8 @@ export const projects = [
       'Local-first with export/import backup, validated with unit, end-to-end, accessibility, and visual regression tests in CI.',
     ],
     repo: 'https://github.com/perks222/Bugwise',
-    live: null,
-    image: null,
+    live: 'https://learnbugscribe.vercel.app/',
+    image: '/images/projects/bugscribe.jpg',
   },
   {
     title: 'Kwentahan',
@@ -56,10 +56,10 @@ export const projects = [
     points: [
       'Log who paid and who joined each expense, and the app works out exactly who owes whom.',
       'Settlement logic nets many shared expenses down to the fewest payments, so groups no longer track debts by hand.',
-      'Mobile-friendly expense entry, with data saved on the device and no sign-up.',
+      'Built and deployed on Vercel with a focus on simple, mobile-friendly expense entry, with data saved on the device and no sign-up.',
     ],
     repo: 'https://github.com/perks222/Bill-Split',
-    live: null,
+    live: 'https://kwentahan.vercel.app/',
     image: '/images/projects/kwentahan.jpg',
   },
 ]

@@ -19,9 +19,6 @@ export default function Footer() {
           <li>
             <TextLink href={profile.linkedin}>LinkedIn</TextLink>
           </li>
-          <li>
-            <TextLink href={profile.github}>GitHub</TextLink>
-          </li>
         </ul>
       </Container>
       <Container>
