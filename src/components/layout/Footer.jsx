@@ -24,8 +24,10 @@ export default function Footer() {
           </li>
         </ul>
       </Container>
-      <Container className="border-t border-line py-6 text-xs text-taupe">
-        © {year} {profile.name}
+      <Container>
+        <p className="border-t border-line py-6 text-xs text-taupe">
+          © {year} {profile.name}
+        </p>
       </Container>
     </footer>
   )
