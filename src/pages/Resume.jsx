@@ -75,7 +75,7 @@ export default function Resume() {
 
       <Section tone="alt" title="Summary">
         <Reveal>
-          <p className="max-w-3xl text-[19px] leading-relaxed text-ink-soft print:text-base">{summary}</p>
+          <p className="max-w-3xl text-base leading-relaxed text-ink-soft">{summary}</p>
         </Reveal>
       </Section>
 

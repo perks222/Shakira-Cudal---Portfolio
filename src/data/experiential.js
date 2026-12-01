@@ -8,6 +8,7 @@ export const experiences = [
     kind: 'Student organization',
     context: 'Yearbook publication, De La Salle-College of Saint Benilde',
     period: '2023 – 2026',
+    link: { label: 'Visit Ad Astra on Facebook', url: 'https://www.facebook.com/theadastra/' },
     roles: [
       {
         title: 'Managing Editor',

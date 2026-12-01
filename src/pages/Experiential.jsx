@@ -4,6 +4,7 @@ import Section from '../components/ui/Section.jsx'
 import Card from '../components/ui/Card.jsx'
 import Label from '../components/ui/Label.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
+import Button from '../components/ui/Button.jsx'
 
 function Photos({ photos }) {
   if (photos.length === 0) return null
@@ -38,6 +39,13 @@ function Experience({ item, number, tone }) {
           <h2 className="mt-4 text-[34px] leading-[1.1] sm:text-[44px]">{item.name}</h2>
           <p className="mt-3 text-muted">{item.context}</p>
           {item.period && <p className="mt-1 text-sm text-muted">{item.period}</p>}
+          {item.link && (
+            <div className="mt-6">
+              <Button href={item.link.url} variant="secondary">
+                {item.link.label} ↗
+              </Button>
+            </div>
+          )}
         </Reveal>
 
         <div className="space-y-5">
