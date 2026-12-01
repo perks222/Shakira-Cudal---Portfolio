@@ -47,3 +47,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Printing (used by the resume's "Print / Save as PDF" button). */
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  html {
+    background: white;
+    font-size: 10.5px;
+  }
+}

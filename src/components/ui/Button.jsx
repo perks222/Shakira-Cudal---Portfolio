@@ -6,8 +6,17 @@ const styles = {
 }
 
 // Internal page: <Button to="/resume">. External link or file: <Button href="...">.
-export default function Button({ to, href, variant = 'primary', className = '', children }) {
+// Action: <Button onClick={...}>.
+export default function Button({ to, href, onClick, variant = 'primary', className = '', children }) {
   const classes = `inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${styles[variant]} ${className}`
+
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} className={`cursor-pointer ${classes}`}>
+        {children}
+      </button>
+    )
+  }
 
   if (to) {
     return (

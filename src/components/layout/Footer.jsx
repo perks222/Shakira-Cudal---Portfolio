@@ -6,7 +6,7 @@ const year = new Date().getFullYear()
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-24 border-t border-line print:hidden">
       <Container className="grid gap-10 py-12 sm:grid-cols-2">
         <div>
           <p className="font-serif text-2xl">{profile.shortName}</p>

@@ -16,7 +16,7 @@ export default function Navbar() {
   const close = () => setOpen(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-sand/90 backdrop-blur">
+    <header className="sticky top-0 print:hidden z-40 border-b border-line bg-sand/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
         <Link to="/" onClick={close} className="font-serif text-xl tracking-tight">
           {profile.shortName}
