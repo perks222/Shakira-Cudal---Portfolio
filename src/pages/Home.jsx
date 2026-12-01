@@ -123,11 +123,28 @@ export default function Home() {
             finance, real estate, retail, energy and aviation.
           </p>
         </Reveal>
-        <ul className="card-grid card-grid-wide mt-10">
+        <Reveal>
+          <p className="mt-10 text-[15px] text-paper">
+            Client websites I tested during my internship:
+          </p>
+        </Reveal>
+        <ul className="card-grid card-grid-wide mt-5">
           {clients.map((client) => (
-            <Card as="li" key={client.name} className="flex flex-col justify-between gap-6">
-              <p className="font-serif text-[22px] leading-tight text-paper">{client.name}</p>
-              <Label>{client.industry}</Label>
+            <Card as="li" key={client.name} padded={false} className="flex items-center gap-5 p-4">
+              <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-[14px] bg-card px-3">
+                {client.logo && (
+                  <img
+                    src={client.logo}
+                    alt={`${client.name} logo`}
+                    loading="lazy"
+                    className={`w-auto object-contain ${client.logoShape === 'square' ? 'h-12' : 'max-h-8 max-w-full'}`}
+                  />
+                )}
+              </div>
+              <div className="min-w-0">
+                <p className="font-serif text-[19px] leading-tight text-paper">{client.name}</p>
+                <Label className="mt-2">{client.industry}</Label>
+              </div>
             </Card>
           ))}
         </ul>
