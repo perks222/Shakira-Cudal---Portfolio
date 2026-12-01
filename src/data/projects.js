@@ -30,7 +30,7 @@ export const projects = [
     ],
     repo: 'https://github.com/perks222/SQL-Playground',
     live: null,
-    image: null,
+    image: '/images/projects/sql-buddy.jpg',
   },
   {
     title: 'BugScribe',
@@ -60,6 +60,6 @@ export const projects = [
     ],
     repo: 'https://github.com/perks222/Bill-Split',
     live: null,
-    image: null,
+    image: '/images/projects/kwentahan.jpg',
   },
 ]
