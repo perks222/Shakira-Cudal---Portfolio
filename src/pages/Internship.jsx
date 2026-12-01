@@ -30,6 +30,18 @@ function ClientCard({ client, number }) {
           </div>
         )}
         <div className="px-6 pt-6">
+          {client.logo && (
+            <div className="mb-5 flex h-14 items-center">
+              <img
+                src={client.logo}
+                alt={`${client.name} logo`}
+                loading="lazy"
+                className={`w-auto object-contain object-left ${
+                  client.logoShape === 'square' ? 'h-14' : 'max-h-10 max-w-[170px]'
+                }`}
+              />
+            </div>
+          )}
           <div className="flex items-baseline justify-between gap-4">
             <Label className="tabular-nums">{String(number).padStart(2, '0')}</Label>
             <p className="text-sm text-muted">{client.industry}</p>

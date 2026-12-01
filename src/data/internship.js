@@ -30,11 +30,13 @@ export const workAreas = [
 ]
 
 // One entry per client website handled during the internship.
+// `logo`: transparent PNG in public/images/logos/. `logoShape: 'square'` gives round/square badges more height.
 // `screenshots`: add images saved in public/images/internship/, e.g.
 //   { src: '/images/internship/mcia-1.png', caption: 'Content uploaded to the MCIA CMS' }
 export const clients = [
   {
     name: 'Alson Power Group',
+    logo: '/images/logos/alsons-power-group.png',
     areas: ['docs', 'frontend', 'cms', 'performance'],
     industry: 'Energy',
     tasks: [
@@ -45,6 +47,7 @@ export const clients = [
   },
   {
     name: 'Inlife Benefits',
+    logo: '/images/logos/inlife-benefits.png',
     areas: ['frontend', 'performance'],
     industry: 'Insurance',
     tasks: [
@@ -55,6 +58,7 @@ export const clients = [
   },
   {
     name: 'BlueFunnels System by Designblue',
+    logo: '/images/logos/bluefunnel-systems.png',
     areas: ['frontend'],
     industry: 'Marketing',
     tasks: [
@@ -65,6 +69,8 @@ export const clients = [
   },
   {
     name: 'Shopwise',
+    logo: '/images/logos/shopwise.png',
+    logoShape: 'square',
     areas: ['performance'],
     industry: 'Retail',
     tasks: [
@@ -75,6 +81,7 @@ export const clients = [
   },
   {
     name: "St. Luke's Medical Center",
+    logo: '/images/logos/st-lukes.png',
     areas: ['frontend'],
     industry: 'Healthcare',
     tasks: [
@@ -85,6 +92,7 @@ export const clients = [
   },
   {
     name: 'Mactan-Cebu International Airport',
+    logo: '/images/logos/mactan-cebu-airport.png',
     areas: ['cms', 'frontend'],
     industry: 'Aviation',
     tasks: [
@@ -95,6 +103,7 @@ export const clients = [
   },
   {
     name: 'RCBC Credit',
+    logo: '/images/logos/rcbc-credit.png',
     areas: ['cms', 'frontend'],
     industry: 'Finance',
     tasks: [
@@ -105,6 +114,8 @@ export const clients = [
   },
   {
     name: 'Mediatrix Homes',
+    logo: '/images/logos/mediatrix-homes.png',
+    logoShape: 'square',
     areas: ['frontend', 'docs'],
     industry: 'Real Estate',
     tasks: [
@@ -115,6 +126,7 @@ export const clients = [
   },
   {
     name: 'Aboitiz Land',
+    logo: '/images/logos/aboitiz-land.png',
     areas: ['frontend'],
     industry: 'Real Estate',
     tasks: [
