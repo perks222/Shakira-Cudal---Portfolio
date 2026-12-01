@@ -15,7 +15,7 @@ function Preview({ project, className = '' }) {
         src={project.image}
         alt={`${project.title} home screen`}
         loading="lazy"
-        className={`w-full object-cover object-top ${className}`}
+        className={`w-full object-cover object-left-top ${className}`}
       />
     )
   }

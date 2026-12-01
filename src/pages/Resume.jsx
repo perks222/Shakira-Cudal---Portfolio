@@ -13,7 +13,7 @@ import Emphasis from '../components/ui/Emphasis.jsx'
 import { useTone } from '../components/ui/tone.js'
 
 // One resume entry card: title + date, organization, then bullets.
-function Entry({ title, meta, org, children }) {
+function Entry({ title, meta, org, orgSize = 'text-sm', children }) {
   const dark = useTone() === 'dark'
   return (
     <Card as="article" className="break-inside-avoid print:border-0 print:p-0">
@@ -21,7 +21,7 @@ function Entry({ title, meta, org, children }) {
         <h3 className={`text-[22px] leading-snug print:text-base ${dark ? 'text-paper' : ''}`}>{title}</h3>
         {meta && <Label className="tabular-nums">{meta}</Label>}
       </div>
-      {org && <p className={`mt-1 text-sm ${dark ? 'text-on-dark' : 'text-muted'}`}>{org}</p>}
+      {org && <p className={`mt-1 ${orgSize} ${dark ? 'text-on-dark' : 'text-muted'}`}>{org}</p>}
       {children}
     </Card>
   )
@@ -104,9 +104,17 @@ export default function Resume() {
           {projects.map((project) => (
             <Entry
               key={project.title}
-              title={`${project.title}: ${project.subtitle}`}
+              title={
+                <>
+                  <span className="block text-accent">{project.title}</span>
+                  <span className="mt-1 block font-sans text-[15px] leading-snug tracking-normal text-ink-soft">
+                    {project.subtitle}
+                  </span>
+                </>
+              }
               meta={project.year}
               org={project.stack.join(' · ')}
+              orgSize="mt-2 text-[12px] tracking-wide"
             >
               <Points items={project.points} />
             </Entry>

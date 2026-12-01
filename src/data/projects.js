@@ -14,8 +14,8 @@ export const projects = [
       'Gathered and analyzed requirements, documented functional requirements and user workflows, and ran functional testing to validate the system against them.',
     ],
     repo: 'https://github.com/shakiracudal/ISPROJ2-CAMPUSCARE',
-    live: null,
-    image: null,
+    live: 'https://campus-care.community/',
+    image: '/images/projects/campuscare.jpg',
   },
   {
     title: 'SQL Buddy',

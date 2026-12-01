@@ -186,16 +186,23 @@ export default function Home() {
       </Section>
 
       <Section title="In this portfolio" italic="portfolio">
-        <ol className="card-grid card-grid-narrow">
+        <ol className="grid gap-3 sm:grid-cols-2">
           {portfolioIndex.map((item, index) => (
             <li key={item.to} className="flex">
-              <Card as={Link} to={item.to} className="group flex w-full flex-col transition-colors hover:border-accent">
-                <Label>{String(index + 1).padStart(2, '0')}</Label>
-                <p className="mt-6 font-serif text-[22px] leading-tight text-ink transition-colors group-hover:text-accent">
-                  {item.title}
-                </p>
-                <p className="mt-2 flex-1 text-[15px] text-muted">{item.text}</p>
-                <span aria-hidden className="mt-6 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent">
+              <Card
+                as={Link}
+                to={item.to}
+                padded={false}
+                className="group flex w-full items-center gap-5 px-5 py-4 transition-colors hover:border-accent"
+              >
+                <Label className="shrink-0 tabular-nums">{String(index + 1).padStart(2, '0')}</Label>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-[19px] leading-tight text-ink transition-colors group-hover:text-accent">
+                    {item.title}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">{item.text}</span>
+                </span>
+                <span aria-hidden className="shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent">
                   →
                 </span>
               </Card>

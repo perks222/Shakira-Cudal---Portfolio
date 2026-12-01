@@ -14,7 +14,7 @@ export default function Footer() {
   const showPanel = pathname !== '/contact'
 
   return (
-    <footer className="bg-paper pt-16 pb-8 sm:pt-[88px] print:hidden">
+    <footer className="bg-paper pb-8 print:hidden">
       <Container>
         {showPanel && (
           <Reveal className="grid gap-10 rounded-[28px] bg-ink p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:p-14">
