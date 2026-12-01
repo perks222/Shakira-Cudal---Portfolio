@@ -5,64 +5,98 @@ export const internship = {
   period: 'Aug 2026 – Nov 2026',
 }
 
+// Types of work done during the internship. Each client lists the areas it involved.
+export const workAreas = [
+  {
+    id: 'frontend',
+    title: 'Front-end QA',
+    text: 'Manual functional, UI and responsive testing on desktop and mobile, reporting defects for developers to fix before release.',
+  },
+  {
+    id: 'cms',
+    title: 'CMS testing & content',
+    text: 'Checking that content management systems work as expected, uploading and validating content, and retesting fixes.',
+  },
+  {
+    id: 'performance',
+    title: 'Performance testing',
+    text: 'Measuring how fast pages load and flagging what slows them down, so the team could optimize.',
+  },
+  {
+    id: 'docs',
+    title: 'Documentation',
+    text: 'Writing and polishing CMS user manuals and QA test reports for a smooth client handoff.',
+  },
+]
+
 // One entry per client website handled during the internship.
-// `screenshots`: add image paths from public/images/internship/, e.g. '/images/internship/mcia-1.png'.
+// `screenshots`: add images saved in public/images/internship/, e.g.
+//   { src: '/images/internship/mcia-1.png', caption: 'Content uploaded to the MCIA CMS' }
 export const clients = [
   {
     name: 'Alson Power Group',
+    areas: ['docs', 'frontend', 'cms', 'performance'],
     industry: 'Energy',
     tasks: [
-      'CMS Manual',
-      'Mobile and Desktop QA',
-      'Attended CMS Training',
-      'Performed website performance testing',
+      'Wrote the CMS user manual',
+      'Front-end QA on mobile and desktop',
+      'Attended CMS training',
+      'Website performance testing',
     ],
     screenshots: [],
   },
   {
     name: 'Inlife Benefits',
+    areas: ['frontend', 'performance'],
     industry: 'Insurance',
-    tasks: ['Mobile and Desktop QA', 'Performed website performance testing'],
+    tasks: ['Front-end QA on mobile and desktop', 'Website performance testing'],
     screenshots: [],
   },
   {
     name: 'BluFunnels by Designblue',
+    areas: ['frontend'],
     industry: 'Marketing',
-    tasks: ['Mobile and Desktop QA'],
+    tasks: ['Front-end QA on mobile and desktop'],
     screenshots: [],
   },
   {
     name: 'Shopwise',
+    areas: ['performance'],
     industry: 'Retail',
-    tasks: ['Checked website performance'],
+    tasks: ['Website performance testing'],
     screenshots: [],
   },
   {
     name: "St. Luke's Medical Center",
+    areas: ['frontend'],
     industry: 'Healthcare',
-    tasks: ['Mobile and Desktop QA'],
+    tasks: ['Front-end QA on mobile and desktop'],
     screenshots: [],
   },
   {
     name: 'Mactan-Cebu International Airport',
+    areas: ['cms', 'frontend'],
     industry: 'Aviation',
-    tasks: ['Uploaded content in CMS', 'Front-end QA'],
+    tasks: ['Uploaded content to the CMS', 'Front-end QA'],
     screenshots: [],
   },
   {
     name: 'RCBC Credit',
+    areas: ['cms', 'frontend'],
     industry: 'Finance',
-    tasks: ['QA for CMS', 'Double-checked front-end QA'],
+    tasks: ['CMS testing', 'Double-checked front-end QA (retesting)'],
     screenshots: [],
   },
   {
     name: 'Mediatrix Homes',
+    areas: ['frontend', 'docs'],
     industry: 'Real Estate',
-    tasks: ['Front-end QA', 'Polished CMS Manual'],
+    tasks: ['Front-end QA', 'Polished the CMS user manual'],
     screenshots: [],
   },
   {
     name: 'Aboitiz Land',
+    areas: ['frontend'],
     industry: 'Real Estate',
     tasks: ['Front-end QA on mobile and desktop'],
     screenshots: [],
