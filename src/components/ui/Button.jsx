@@ -1,14 +1,20 @@
 import { Link } from 'react-router-dom'
 
+const base =
+  'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium transition-all duration-200 ease-out hover:-translate-y-0.5'
+
 const styles = {
-  primary: 'bg-espresso text-sand hover:bg-clay',
-  secondary: 'border border-espresso/25 text-espresso hover:border-clay hover:text-clay',
+  primary: 'bg-accent text-white hover:bg-accent-dark',
+  secondary: 'border border-ink text-ink hover:bg-ink hover:text-paper',
+  ink: 'bg-ink text-paper hover:bg-black',
+  light: 'bg-paper text-ink hover:bg-white',
+  'outline-light': 'border border-white/30 text-paper hover:border-accent-light hover:text-accent-light',
 }
 
 // Internal page: <Button to="/resume">. External link or file: <Button href="...">.
 // Action: <Button onClick={...}>.
-export default function Button({ to, href, onClick, variant = 'primary', className = '', children }) {
-  const classes = `inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${styles[variant]} ${className}`
+export default function Button({ to, href, onClick, variant = 'primary', external = true, className = '', children }) {
+  const classes = `${base} ${styles[variant]} ${className}`
 
   if (onClick) {
     return (
@@ -27,7 +33,7 @@ export default function Button({ to, href, onClick, variant = 'primary', classNa
   }
 
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={classes}>
+    <a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })} className={classes}>
       {children}
     </a>
   )

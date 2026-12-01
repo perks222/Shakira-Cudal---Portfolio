@@ -1,46 +1,118 @@
 @import "tailwindcss";
-@import "@fontsource-variable/newsreader/opsz.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
-@import "@fontsource-variable/hanken-grotesk/wght.css";
 
-/* Brand palette: warm clay & sand.
-   Use as Tailwind classes, e.g. bg-sand, text-espresso, text-clay, border-line. */
-@theme {
-  --color-sand: #f5f1ea;      /* page background */
-  --color-linen: #ece5d8;     /* cards, surfaces */
-  --color-line: #ddd3c3;      /* borders, dividers */
-  --color-espresso: #2b2420;  /* main text */
-  --color-taupe: #6f6357;     /* secondary text */
-  --color-clay: #a0522d;      /* accent: links, buttons */
-  --color-clay-dark: #82411f; /* accent hover */
-  --color-clay-light: #d99a6c; /* accent on dark backgrounds */
+/* ---------- Design tokens ---------- */
+:root {
+  --paper: #f4efe6;        /* page background */
+  --paper-alt: #ebe3d5;    /* alternate section background */
+  --card: #fbf8f2;         /* card fill */
+  --chip: #efe6d8;         /* skill/tag pill fill */
+  --border: #e2d9c8;       /* card borders, dividers */
+  --ink: #1a1a1a;          /* text, dark sections, primary buttons */
+  --ink-soft: #3d3934;     /* body copy */
+  --muted: #5a544c;        /* secondary text */
+  --accent: #7a1f3d;       /* oxblood: links, labels, highlights */
+  --accent-dark: #621831;  /* accent hover */
+  --accent-light: #e8a9be; /* accent on dark backgrounds */
+  --dark-card: #262422;    /* cards inside dark sections */
+  --on-dark: #cfc8bc;      /* body text on dark sections */
 
-  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+}
+
+/* Expose tokens as Tailwind utilities: bg-paper, text-ink, border-line, text-accent, ... */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-card: var(--card);
+  --color-chip: var(--chip);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-light: var(--accent-light);
+  --color-dark-card: var(--dark-card);
+  --color-on-dark: var(--on-dark);
+
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    @apply bg-sand font-sans text-espresso antialiased;
-    font-size: 17px;
+    @apply bg-paper font-sans text-ink-soft antialiased;
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-serif font-normal tracking-tight text-balance;
+    @apply font-serif font-normal text-balance text-ink;
+    letter-spacing: -0.02em;
   }
 
   ::selection {
-    @apply bg-clay text-sand;
+    @apply bg-accent text-white;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-clay;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Small uppercase mono label, accent colored. */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  /* Responsive card grid. */
+  .card-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  }
+
+  /* Variants: wider cards (3 per row at full width) and narrower (5 per row). */
+  .card-grid-wide {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  }
+
+  .card-grid-narrow {
+    grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  }
+
+  /* Scroll reveal: fade + 16px slide up, once. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 600ms ease,
+      transform 600ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
@@ -49,7 +121,7 @@
   }
 }
 
-/* Printing (used by the resume's "Print / Save as PDF" button). */
+/* ---------- Printing (resume) ---------- */
 @page {
   size: A4;
   margin: 14mm 16mm;
@@ -59,5 +131,16 @@
   html {
     background: white;
     font-size: 10.5px;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  main * {
+    background: transparent !important;
+    color: #1a1a1a !important;
+    box-shadow: none !important;
   }
 }

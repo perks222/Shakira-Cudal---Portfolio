@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { profile } from '../data/profile.js'
 import Container from '../components/ui/Container.jsx'
+import Button from '../components/ui/Button.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
+import StarIcon from '../components/ui/StarIcon.jsx'
 
 const linkedinLabel = profile.linkedin.replace('https://www.', '').replace(/\/$/, '')
 
@@ -27,7 +30,7 @@ function CopyButton({ text }) {
     <button
       type="button"
       onClick={copy}
-      className="hidden cursor-pointer rounded-full border border-sand/20 px-3 py-1 text-xs text-sand/70 transition-colors hover:border-clay-light hover:text-clay-light sm:inline-block"
+      className="hidden cursor-pointer rounded-full border border-white/20 px-3 py-1 text-xs text-on-dark transition-colors duration-200 hover:border-accent-light hover:text-accent-light sm:inline-block"
     >
       {copied ? 'Copied' : 'Copy'}
     </button>
@@ -36,19 +39,19 @@ function CopyButton({ text }) {
 
 function ContactRow({ channel }) {
   return (
-    <li className="flex items-center gap-4 border-t border-sand/15 py-5 last:border-b">
+    <li className="flex items-center gap-4 rounded-[20px] border border-white/10 bg-dark-card p-5">
       <a
         href={channel.href}
         {...(channel.external && { target: '_blank', rel: 'noreferrer' })}
-        className="group flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-6"
+        className="group flex min-w-0 flex-1 flex-col gap-1.5"
       >
-        <span className="shrink-0 text-xs sm:w-20 tracking-[0.18em] text-sand/50 uppercase">{channel.label}</span>
-        <span className="min-w-0 text-[15px] text-sand transition-colors [overflow-wrap:anywhere] group-hover:text-clay-light sm:text-base">
+        <span className="label-mono text-accent-light">{channel.label}</span>
+        <span className="min-w-0 text-[15px] text-paper transition-colors duration-200 [overflow-wrap:anywhere] group-hover:text-accent-light sm:text-base">
           {channel.value}
         </span>
       </a>
       {channel.copy && <CopyButton text={channel.copy} />}
-      <span aria-hidden className="text-sand/40">
+      <span aria-hidden className="text-on-dark">
         {channel.external ? '↗' : '→'}
       </span>
     </li>
@@ -57,58 +60,50 @@ function ContactRow({ channel }) {
 
 export default function Contact() {
   return (
-    <section className="-mb-24 bg-espresso text-sand">
-      <Container className="flex min-h-[calc(100svh-4rem)] flex-col py-16 sm:py-24">
-        <p className="flex items-center gap-3 text-sm text-sand/60">
-          <span className="h-px w-8 bg-clay-light" aria-hidden />
-          Let&apos;s connect
-        </p>
-
-        <h1 className="mt-8 max-w-4xl font-sans text-5xl leading-[0.95] font-semibold tracking-[-0.035em] sm:text-7xl lg:text-8xl">
-          Let&apos;s create <span className="text-clay-light">something meaningful.</span>
-        </h1>
-
-        <div className="mt-14 grid flex-1 gap-14 lg:mt-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
+    <section className="bg-paper pt-10 sm:pt-16">
+      <Container>
+        <Reveal className="grid gap-12 rounded-[28px] bg-ink p-8 text-on-dark sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:p-16">
           <div className="min-w-0">
-            <p className="max-w-sm text-lg leading-relaxed text-sand/70">
+            <p className="flex items-center gap-2.5">
+              <StarIcon className="h-3.5 w-3.5 text-accent-light" />
+              <span className="label-mono text-accent-light">Let&apos;s connect</span>
+            </p>
+
+            <h1 className="mt-6 text-[clamp(44px,6vw,76px)] leading-[1] text-paper">
+              Let&apos;s create something <em className="text-accent-light italic">meaningful.</em>
+            </h1>
+
+            <p className="mt-7 max-w-md text-[19px] leading-relaxed">
               Whether it&apos;s a project, an opportunity, or simply a conversation about technology, I&apos;d love to
               hear from you.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-3 rounded-full bg-sand px-6 py-3 font-medium text-espresso transition-colors hover:bg-clay-light"
-              >
-                Send me an email
-                <span aria-hidden className="transition-transform group-hover:translate-x-1">
-                  →
-                </span>
-              </a>
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-sand/25 px-6 py-3 font-medium text-sand transition-colors hover:border-clay-light hover:text-clay-light"
-              >
+
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href={`mailto:${profile.email}`} external={false} variant="light">
+                Send me an email →
+              </Button>
+              <Button href={profile.resumeUrl} variant="outline-light">
                 View resume ↗
-              </a>
+              </Button>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
+              <p className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-accent-light" aria-hidden />
+                Open to QA opportunities
+              </p>
+              <p>Based in Manila, Philippines</p>
             </div>
           </div>
 
-          <ul className="min-w-0 self-start">
-            {channels.map((channel) => (
-              <ContactRow key={channel.label} channel={channel} />
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-sand/60">
-          <p className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-clay-light" aria-hidden />
-            Open to QA opportunities
-          </p>
-          <p>Based in Manila, Philippines</p>
-        </div>
+          <div className="min-w-0 lg:self-center">
+            <ul className="space-y-3">
+              {channels.map((channel) => (
+                <ContactRow key={channel.label} channel={channel} />
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </Container>
     </section>
   )

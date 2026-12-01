@@ -2,69 +2,88 @@ import { internship, workAreas, clients, qaReports } from '../data/internship.js
 import Container from '../components/ui/Container.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import Section from '../components/ui/Section.jsx'
+import Card from '../components/ui/Card.jsx'
+import Label from '../components/ui/Label.jsx'
 import Tag from '../components/ui/Tag.jsx'
 
 const areaTitle = Object.fromEntries(workAreas.map((area) => [area.id, area.title]))
 
-function ClientEntry({ client, number }) {
+function ClientCard({ client, number }) {
   const report = qaReports.find((item) => item.client === client.name)
 
+  // Subgrid: header, tasks and footer line up with the other cards in the same row.
   return (
-    <article className="grid gap-4 border-b border-line py-8 first:pt-0 last:border-0 sm:grid-cols-[2.5rem_1fr]">
-      <p className="pt-1.5 text-sm text-taupe tabular-nums">{String(number).padStart(2, '0')}</p>
+    <Card as="article" padded={false} className="row-span-3 grid grid-rows-subgrid gap-y-0">
       <div>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h3 className="text-2xl">{client.name}</h3>
-          <p className="text-sm text-taupe">{client.industry}</p>
+        {client.screenshots.length > 0 && (
+          <div className="grid gap-px border-b border-line bg-line">
+            {client.screenshots.map((shot) => (
+              <a key={shot.src} href={shot.src} target="_blank" rel="noreferrer" className="block overflow-hidden bg-card">
+                <img
+                  src={shot.src}
+                  alt={shot.caption}
+                  loading="lazy"
+                  className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </a>
+            ))}
+          </div>
+        )}
+        <div className="px-6 pt-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <Label className="tabular-nums">{String(number).padStart(2, '0')}</Label>
+            <p className="text-sm text-muted">{client.industry}</p>
+          </div>
+          <h3 className="mt-4 text-[22px] leading-snug">{client.name}</h3>
         </div>
+      </div>
 
-        <ul className="mt-4 space-y-1.5">
+      <div className="px-6 pt-4 pb-6">
+        <ul className="space-y-3 text-[15px] leading-relaxed">
           {client.tasks.map((task) => (
-            <li key={task} className="relative pl-5 before:absolute before:left-0 before:text-clay before:content-['–']">
+            <li key={task} className="relative pl-5 before:absolute before:left-0 before:text-accent before:content-['–']">
               {task}
             </li>
           ))}
         </ul>
+        {client.screenshots.length > 0 && (
+          <ul className="mt-4 space-y-1 text-sm text-muted">
+            {client.screenshots.map((shot) => (
+              <li key={shot.src}>{shot.caption}</li>
+            ))}
+          </ul>
+        )}
+      </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-2">
+      <div className="mx-6 border-t border-line pt-5 pb-6">
+        <div className="flex flex-wrap gap-2">
           {client.areas.map((id) => (
             <Tag key={id}>{areaTitle[id]}</Tag>
           ))}
-          {report && (
-            <a
-              href={report.url}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto text-sm text-clay transition-colors hover:text-clay-dark"
-            >
-              Read the QA report ↗
-            </a>
-          )}
         </div>
-
-        {client.screenshots.length > 0 && (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {client.screenshots.map((shot) => (
-              <figure key={shot.src}>
-                <a href={shot.src} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-lg border border-line">
-                  <img
-                    src={shot.src}
-                    alt={shot.caption}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full bg-linen object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
-                  />
-                </a>
-                <figcaption className="mt-2 text-sm text-taupe">{shot.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+        {report && (
+          <a
+            href={report.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-medium text-accent transition-colors hover:text-accent-dark"
+          >
+            Read the QA report ↗
+          </a>
         )}
       </div>
-    </article>
+    </Card>
   )
 }
 
 export default function Internship() {
+  const facts = [
+    ['Role', internship.role],
+    ['Company', internship.company],
+    ['Period', internship.period],
+    ['Websites handled', `${clients.length} client sites`],
+  ]
+
   return (
     <>
       <PageHeader
@@ -73,69 +92,70 @@ export default function Internship() {
         intro="Over four months at a digital agency, I tested client websites before and after release: checking how they look and work on desktop and mobile, how their content systems behave, and how fast they load."
       />
 
-      <Container className="pb-12 sm:pb-16">
-        <dl className="grid gap-6 border-t border-line pt-6 text-sm sm:grid-cols-4">
-          <div>
-            <dt className="text-taupe">Role</dt>
-            <dd className="mt-1">{internship.role}</dd>
-          </div>
-          <div>
-            <dt className="text-taupe">Company</dt>
-            <dd className="mt-1">{internship.company}</dd>
-          </div>
-          <div>
-            <dt className="text-taupe">Period</dt>
-            <dd className="mt-1">{internship.period}</dd>
-          </div>
-          <div>
-            <dt className="text-taupe">Websites handled</dt>
-            <dd className="mt-1">{clients.length} client sites</dd>
-          </div>
-        </dl>
-      </Container>
+      <div className="bg-paper pb-16 sm:pb-[88px]">
+        <Container>
+          <dl className="card-grid">
+            {facts.map(([term, value]) => (
+              <Card key={term}>
+                <dt className="label-mono">{term}</dt>
+                <dd className="mt-2 font-medium text-ink">{value}</dd>
+              </Card>
+            ))}
+          </dl>
+        </Container>
+      </div>
 
-      <Section title="What I worked on" aside="Four kinds of tasks">
-        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+      <Section tone="dark" title="What I worked on" italic="worked on" meta="Four kinds of tasks">
+        <div className="grid gap-4">
           {workAreas.map((area) => {
             const names = clients.filter((client) => client.areas.includes(area.id)).map((client) => client.name)
             return (
-              <div key={area.id}>
-                <h3 className="text-xl">{area.title}</h3>
-                <p className="mt-2 leading-relaxed text-taupe">{area.text}</p>
-                <p className="mt-3 text-sm">
-                  <span className="text-taupe">{names.length} {names.length === 1 ? 'site' : 'sites'}: </span>
-                  {names.join(', ')}
-                </p>
-              </div>
+              <Card
+                key={area.id}
+                className="grid gap-4 sm:p-8 md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-10 lg:grid-cols-[minmax(0,14rem)_minmax(0,1.2fr)_minmax(0,1fr)]"
+              >
+                <h3 className="text-[24px] leading-tight text-paper">{area.title}</h3>
+                <p className="leading-relaxed">{area.text}</p>
+                <div className="text-sm md:col-start-2 lg:col-start-auto lg:border-l lg:border-white/10 lg:pl-8">
+                  <Label>
+                    {names.length} {names.length === 1 ? 'site' : 'sites'}
+                  </Label>
+                  <p className="mt-2 leading-relaxed text-on-dark">{names.join(', ')}</p>
+                </div>
+              </Card>
             )
           })}
         </div>
       </Section>
 
-      <Section title="Client work" aside="Tasks and outputs per website">
-        {clients.map((client, index) => (
-          <ClientEntry key={client.name} client={client} number={index + 1} />
-        ))}
+      <Section tone="alt" title="Client work" meta="Tasks and outputs per website">
+        <div className="card-grid card-grid-wide">
+          {clients.map((client, index) => (
+            <ClientCard key={client.name} client={client} number={index + 1} />
+          ))}
+        </div>
       </Section>
 
-      <Section title="Sample QA reports" aside="Internal testing documents written during the internship">
-        <div className="grid gap-4 sm:grid-cols-2">
+      <Section title="Sample QA reports" italic="QA reports" meta="Internal testing documents written during the internship">
+        <div className="card-grid">
           {qaReports.map((report) => (
-            <a
+            <Card
+              as="a"
               key={report.url}
               href={report.url}
               target="_blank"
               rel="noreferrer"
-              className="group flex min-h-44 flex-col justify-between rounded-xl border border-line bg-linen/60 p-6 transition-colors hover:border-clay"
+              className="group flex min-h-48 flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
             >
-              <p className="text-xs tracking-wide text-taupe uppercase">QA Internal Testing</p>
+              <Label>QA Internal Testing</Label>
               <div>
-                <h3 className="text-2xl">{report.client}</h3>
-                <p className="mt-3 text-sm text-clay">
-                  Open report <span className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                <h3 className="text-[24px] leading-snug">{report.client}</h3>
+                <p className="mt-3 text-[15px] font-medium text-accent">
+                  Open report{' '}
+                  <span className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
                 </p>
               </div>
-            </a>
+            </Card>
           ))}
         </div>
       </Section>

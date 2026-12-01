@@ -4,27 +4,40 @@ import { projects } from '../data/projects.js'
 import Container from '../components/ui/Container.jsx'
 import Section from '../components/ui/Section.jsx'
 import Button from '../components/ui/Button.jsx'
+import Card from '../components/ui/Card.jsx'
+import Label from '../components/ui/Label.jsx'
+import Tag from '../components/ui/Tag.jsx'
 import TextLink from '../components/ui/TextLink.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
+import Emphasis from '../components/ui/Emphasis.jsx'
+import { useTone } from '../components/ui/tone.js'
 
-// One resume entry: title + date on the first line, organization below, then bullets.
+// One resume entry card: title + date, organization, then bullets.
 function Entry({ title, meta, org, children }) {
+  const dark = useTone() === 'dark'
   return (
-    <article className="break-inside-avoid border-b border-line pb-8 last:border-0 last:pb-0 print:pb-3">
+    <Card as="article" className="break-inside-avoid print:border-0 print:p-0">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="text-xl print:text-base">{title}</h3>
-        {meta && <p className="text-sm text-taupe tabular-nums">{meta}</p>}
+        <h3 className={`text-[22px] leading-snug print:text-base ${dark ? 'text-paper' : ''}`}>{title}</h3>
+        {meta && <Label className="tabular-nums">{meta}</Label>}
       </div>
-      {org && <p className="mt-1 text-sm text-taupe">{org}</p>}
+      {org && <p className={`mt-1 text-sm ${dark ? 'text-on-dark' : 'text-muted'}`}>{org}</p>}
       {children}
-    </article>
+    </Card>
   )
 }
 
 function Points({ items }) {
+  const dark = useTone() === 'dark'
   return (
     <ul className="mt-4 space-y-2.5 print:mt-2 print:space-y-1">
       {items.map((item) => (
-        <li key={item} className="relative pl-5 leading-relaxed before:absolute before:left-0 before:text-clay before:content-['–']">
+        <li
+          key={item}
+          className={`relative pl-5 leading-relaxed before:absolute before:left-0 before:content-['–'] ${
+            dark ? 'before:text-accent-light' : 'before:text-accent'
+          }`}
+        >
           {item}
         </li>
       ))}
@@ -37,31 +50,37 @@ export default function Resume() {
 
   return (
     <>
-      <header className="pt-16 pb-12 sm:pt-24 sm:pb-16 print:pt-0 print:pb-4">
+      <header className="bg-paper pt-16 pb-14 sm:pt-24 sm:pb-[72px] print:pt-0 print:pb-4">
         <Container>
-          <p className="mb-5 text-sm text-taupe print:hidden">Electronic Resume</p>
-          <h1 className="text-4xl leading-[1.1] sm:text-6xl print:text-3xl">{profile.name}</h1>
-          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-taupe print:mt-2">
-            <li>{profile.phone}</li>
-            <li>
-              <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
-            </li>
-            <li>
-              <TextLink href={profile.linkedin}>{linkedinLabel}</TextLink>
-            </li>
-          </ul>
-          <div className="mt-8 flex flex-wrap gap-3 print:hidden">
-            <Button href={profile.resumeUrl}>Open PDF version ↗</Button>
-          </div>
+          <Reveal>
+            <p className="label-mono mb-5 print:hidden">Electronic Resume</p>
+            <h1 className="text-[44px] leading-[1.02] sm:text-[64px] print:text-3xl">
+              <Emphasis text={profile.name} />
+            </h1>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted print:mt-2">
+              <li>{profile.phone}</li>
+              <li>
+                <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
+              </li>
+              <li>
+                <TextLink href={profile.linkedin}>{linkedinLabel}</TextLink>
+              </li>
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3 print:hidden">
+              <Button href={profile.resumeUrl}>Open PDF version ↗</Button>
+            </div>
+          </Reveal>
         </Container>
       </header>
 
-      <Section title="Summary">
-        <p className="max-w-2xl text-lg leading-relaxed print:text-base">{summary}</p>
+      <Section tone="alt" title="Summary">
+        <Reveal>
+          <p className="max-w-3xl text-[19px] leading-relaxed text-ink-soft print:text-base">{summary}</p>
+        </Reveal>
       </Section>
 
-      <Section title="Experience">
-        <div className="space-y-8 print:space-y-3">
+      <Section tone="dark" title="Experience">
+        <div className="grid gap-5 print:gap-3">
           {experience.map((job) => (
             <Entry key={job.title} title={job.title} meta={job.period} org={job.org}>
               <Points items={job.points} />
@@ -71,17 +90,17 @@ export default function Resume() {
       </Section>
 
       <Section title="Education">
-        <div className="space-y-8 print:space-y-3">
+        <div className="card-grid print:gap-3">
           {education.map((item) => (
             <Entry key={item.program} title={item.program} meta={item.period} org={`${item.school} · ${item.location}`}>
-              <p className="mt-2 text-sm italic">{item.note}</p>
+              <p className="mt-3 text-sm text-ink-soft italic">{item.note}</p>
             </Entry>
           ))}
         </div>
       </Section>
 
-      <Section title="Projects">
-        <div className="space-y-8 print:space-y-3">
+      <Section tone="alt" title="Projects">
+        <div className="grid gap-5 md:grid-cols-2 print:gap-3">
           {projects.map((project) => (
             <Entry
               key={project.title}
@@ -96,12 +115,21 @@ export default function Resume() {
       </Section>
 
       <Section title="Technical skills">
-        <dl className="space-y-6 print:space-y-2">
+        <dl className="grid gap-4 print:gap-2">
           {skills.map((group) => (
-            <div key={group.group} className="break-inside-avoid">
-              <dt className="text-sm font-medium">{group.group}</dt>
-              <dd className="mt-1 leading-relaxed text-taupe print:text-espresso">{group.items.join(', ')}</dd>
-            </div>
+            <Card
+              key={group.group}
+              className="grid break-inside-avoid gap-4 sm:p-7 md:grid-cols-[14rem_1fr] md:items-center md:gap-10 print:border-0 print:p-0"
+            >
+              <dt>
+                <Label>{group.group}</Label>
+              </dt>
+              <dd className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <Tag key={item}>{item}</Tag>
+                ))}
+              </dd>
+            </Card>
           ))}
         </dl>
       </Section>

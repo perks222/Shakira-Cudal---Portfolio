@@ -1,88 +1,89 @@
 import { title, intro, chapters, growth, goals, commitment, nextSteps, closing } from '../data/reflections.js'
-import Container from '../components/ui/Container.jsx'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import Section from '../components/ui/Section.jsx'
+import Card from '../components/ui/Card.jsx'
+import Label from '../components/ui/Label.jsx'
+import Reveal from '../components/ui/Reveal.jsx'
+import StarIcon from '../components/ui/StarIcon.jsx'
 
 export default function Reflections() {
   return (
     <>
-      <PageHeader label="Reflections on College Life" title={title} intro={intro} />
+      <PageHeader label="Reflections on College Life" title={title} italic="at a time" intro={intro} />
 
-      <Container className="pb-4">
-        <p className="text-sm text-taupe">Lessons learned</p>
-      </Container>
-
-      {chapters.map((chapter, index) => (
-        <Section key={chapter.title} title={chapter.title} aside={chapter.label}>
-          <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
-            {chapter.paragraphs.map((text, i) => (
-              <p key={i} className={index === 0 && i === 0 ? 'first-letter:float-left first-letter:mr-2 first-letter:font-serif first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-clay' : ''}>
-                {text}
-              </p>
-            ))}
-          </div>
-        </Section>
-      ))}
-
-      <Section title="Personal growth" aside="When I started college, and now">
-        <div className="max-w-2xl">
-          <div className="hidden grid-cols-2 gap-8 pb-3 text-sm text-taupe sm:grid">
-            <p>Then</p>
-            <p>Now</p>
-          </div>
-          <ul>
-            {growth.map((row) => (
-              <li key={row.then} className="grid gap-1 border-t border-line py-4 sm:grid-cols-2 sm:gap-8">
-                <p className="text-taupe">{row.then}</p>
-                <p className="font-serif text-xl">{row.now}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      <Section title="Career goals">
-        <div className="grid gap-10 sm:grid-cols-2">
-          {[goals.shortTerm, goals.longTerm].map((goal) => (
-            <div key={goal.label}>
-              <p className="text-sm text-taupe">{goal.label}</p>
-              <h3 className="mt-2 text-2xl">{goal.title}</h3>
-              <p className="mt-3 leading-relaxed">{goal.text}</p>
-            </div>
+      <Section tone="alt" title="Lessons learned">
+        <div className="grid gap-5 md:grid-cols-2">
+          {chapters.map((chapter) => (
+            <Card as="article" key={chapter.title} className="sm:p-8">
+              <Label>{chapter.label}</Label>
+              <h3 className="mt-4 text-[28px] leading-tight">{chapter.title}</h3>
+              <div className="mt-5 space-y-4 text-[16px] leading-relaxed">
+                {chapter.paragraphs.map((text, i) => (
+                  <p key={i}>{text}</p>
+                ))}
+              </div>
+            </Card>
           ))}
         </div>
       </Section>
 
-      <section className="border-t border-line bg-linen/60 py-16 sm:py-24">
-        <Container>
-          <p className="text-sm text-taupe">Commitment statement</p>
-          <blockquote className="mt-6 max-w-3xl font-serif text-3xl leading-snug text-balance sm:text-4xl">
+      <Section title="Personal growth" italic="growth" meta="When I started college, and now">
+        <ul className="card-grid">
+          {growth.map((row) => (
+            <Card as="li" key={row.then} className="flex flex-col">
+              <Label className="text-muted">Then</Label>
+              <p className="mt-2 text-muted">{row.then}</p>
+              <div className="my-5 h-px bg-line" aria-hidden />
+              <Label>Now</Label>
+              <p className="mt-2 font-serif text-[22px] leading-snug text-ink">{row.now}</p>
+            </Card>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="alt" title="Career goals">
+        <div className="card-grid">
+          {[goals.shortTerm, goals.longTerm].map((goal) => (
+            <Card key={goal.label} className="sm:p-8">
+              <Label>{goal.label}</Label>
+              <h3 className="mt-4 text-[28px] leading-tight">{goal.title}</h3>
+              <p className="mt-4 leading-relaxed">{goal.text}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <Reveal className="rounded-[24px] bg-accent p-8 text-white sm:p-12 lg:p-16">
+          <div className="flex items-center gap-3">
+            <StarIcon className="h-5 w-5 text-white" />
+            <p className="label-mono text-white/80">Commitment statement</p>
+          </div>
+          <blockquote className="mt-8 max-w-4xl font-serif text-[24px] leading-snug tracking-[-0.01em] italic sm:text-[28px]">
             “{commitment}”
           </blockquote>
-        </Container>
-      </section>
+        </Reveal>
+      </Section>
 
-      <Section title="Next steps">
-        <ol className="max-w-2xl">
+      <Section tone="alt" title="Next steps">
+        <ol className="card-grid">
           {nextSteps.map((step, index) => (
-            <li key={step.title} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-5 first:pt-0 last:border-0">
-              <span className="pt-1 text-sm text-taupe tabular-nums">{String(index + 1).padStart(2, '0')}</span>
-              <div>
-                <h3 className="font-sans text-lg font-medium">{step.title}</h3>
-                <p className="mt-1 leading-relaxed text-taupe">{step.text}</p>
-              </div>
-            </li>
+            <Card as="li" key={step.title} className="flex flex-col">
+              <Label className="tabular-nums">{String(index + 1).padStart(2, '0')}</Label>
+              <h3 className="mt-5 font-sans text-[17px] leading-snug font-medium">{step.title}</h3>
+              <p className="mt-2 leading-relaxed text-muted">{step.text}</p>
+            </Card>
           ))}
         </ol>
       </Section>
 
-      <section className="border-t border-line pt-16 sm:pt-24">
-        <Container>
-          <p className="mx-auto max-w-2xl text-center font-serif text-2xl leading-snug text-balance italic sm:text-3xl">
+      <Section>
+        <Reveal>
+          <p className="mx-auto max-w-3xl text-center font-serif text-[26px] leading-snug text-balance text-ink italic sm:text-[32px]">
             {closing}
           </p>
-        </Container>
-      </section>
+        </Reveal>
+      </Section>
     </>
   )
 }
