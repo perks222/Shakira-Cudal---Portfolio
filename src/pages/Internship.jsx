@@ -1,8 +1,6 @@
+import PageHeader from '../components/ui/PageHeader.jsx'
+
 // Placeholder. Built out in a later step.
 export default function Internship() {
-  return (
-    <section className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="text-3xl font-semibold">Internship Learning</h1>
-    </section>
-  )
+  return <PageHeader label="Internship Learning" title="Internship at Designblue" intro="This page is being built." />
 }

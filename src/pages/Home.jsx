@@ -1,8 +1,14 @@
-// Placeholder. Built out in a later step.
+import PageHeader from '../components/ui/PageHeader.jsx'
+import Button from '../components/ui/Button.jsx'
+
+// Placeholder. The full home page is built in a later step.
 export default function Home() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="text-3xl font-semibold">Home</h1>
-    </section>
+    <PageHeader label="Digital Portfolio" title="Home page coming next.">
+      <Button to="/resume">View resume</Button>
+      <Button to="/internship" variant="secondary">
+        Internship work
+      </Button>
+    </PageHeader>
   )
 }

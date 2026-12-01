@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
 
 /* Brand palette: warm clay & sand.
    Use as Tailwind classes, e.g. bg-sand, text-espresso, text-clay, border-line. */
@@ -7,13 +10,40 @@
   --color-linen: #ece5d8;     /* cards, surfaces */
   --color-line: #ddd3c3;      /* borders, dividers */
   --color-espresso: #2b2420;  /* main text */
-  --color-taupe: #7a6e62;     /* secondary text */
+  --color-taupe: #6f6357;     /* secondary text */
   --color-clay: #a0522d;      /* accent: links, buttons */
   --color-clay-dark: #82411f; /* accent hover */
+
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
 }
 
 @layer base {
   html {
-    @apply bg-sand text-espresso antialiased;
+    @apply bg-sand font-sans text-espresso antialiased;
+    font-size: 17px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal tracking-tight text-balance;
+  }
+
+  ::selection {
+    @apply bg-clay text-sand;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-clay;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

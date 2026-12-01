@@ -1,8 +1,10 @@
-// Placeholder. Built out in a later step.
+import PageHeader from '../components/ui/PageHeader.jsx'
+import Button from '../components/ui/Button.jsx'
+
 export default function NotFound() {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-16">
-      <h1 className="text-3xl font-semibold">Page not found</h1>
-    </section>
+    <PageHeader label="404" title="This page doesn't exist." intro="The link may be broken or the page may have moved.">
+      <Button to="/">Back to home</Button>
+    </PageHeader>
   )
 }
