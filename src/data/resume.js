@@ -5,15 +5,19 @@ export const summary =
 export const education = [
   {
     school: 'De La Salle-College of Saint Benilde',
+    logo: '/images/logos/benilde.png',
     location: 'Manila, Philippines',
     program: 'Bachelor of Science in Information Systems',
+    level: 'Degree Program',
     note: 'Student Yearbook Publications Scholar',
     period: '2023 – Present',
   },
   {
     school: 'De La Salle-College of Saint Benilde',
+    logo: '/images/logos/benilde.png',
     location: 'Manila, Philippines',
     program: 'Accountancy, Business and Management',
+    level: 'Senior High School',
     note: 'Graduated with Highest Honors',
     period: '2021 – 2023',
   },

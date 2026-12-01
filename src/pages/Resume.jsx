@@ -13,10 +13,12 @@ import Emphasis from '../components/ui/Emphasis.jsx'
 import { useTone } from '../components/ui/tone.js'
 
 // One resume entry card: title + date, organization, then bullets.
-function Entry({ title, meta, org, orgSize = 'text-sm', children }) {
+function Entry({ title, meta, org, orgSize = 'text-sm', logo, eyebrow, children }) {
   const dark = useTone() === 'dark'
   return (
     <Card as="article" className="break-inside-avoid print:border-0 print:p-0">
+      {logo && <img src={logo} alt="" aria-hidden="true" className="mb-4 h-14 w-14 object-contain print:hidden" />}
+      {eyebrow && <p className="mb-1.5 text-sm font-medium text-muted">{eyebrow}</p>}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h3 className={`text-[22px] leading-snug print:text-base ${dark ? 'text-paper' : ''}`}>{title}</h3>
         {meta && <Label className="tabular-nums">{meta}</Label>}
@@ -92,7 +94,14 @@ export default function Resume() {
       <Section title="Education">
         <div className="card-grid print:gap-3">
           {education.map((item) => (
-            <Entry key={item.program} title={item.program} meta={item.period} org={`${item.school} · ${item.location}`}>
+            <Entry
+              key={item.program}
+              title={item.program}
+              meta={item.period}
+              org={`${item.school} · ${item.location}`}
+              logo={item.logo}
+              eyebrow={item.level}
+            >
               <p className="mt-3 text-sm text-ink-soft italic">{item.note}</p>
             </Entry>
           ))}
