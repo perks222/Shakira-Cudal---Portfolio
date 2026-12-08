@@ -138,26 +138,30 @@ export const clients = [
   },
 ]
 
-// Sample QA reports. Swap `url` for '/docs/<file>.pdf' once PDFs are in public/docs/.
+// Sample QA reports: PDFs in public/docs/qa/, cover previews in public/images/qa-reports/.
 export const qaReports = [
   {
     title: 'Alson Power Group QA Internal Testing',
     client: 'Alson Power Group',
-    url: 'https://docs.google.com/document/d/10PDRjUYBe7m7MC6KorxeAs9Jvy-O0zgPNgtbeEQIM4M/edit?usp=sharing',
+    url: '/docs/qa/alsons-power-group-qa.pdf',
+    preview: '/images/qa-reports/alsons-power-group-qa.jpg',
   },
   {
     title: 'MCIA QA Internal Testing',
     client: 'Mactan-Cebu International Airport',
-    url: 'https://docs.google.com/document/d/1EYh7QjvYzQMDsSC6s2A4dIMb3Eqtv56QaW0-AJdyLMg/edit?usp=sharing',
+    url: '/docs/qa/mcia-qa.pdf',
+    preview: '/images/qa-reports/mcia-qa.jpg',
   },
   {
     title: 'RCBC Credit QA Internal Testing',
     client: 'RCBC Credit',
-    url: 'https://docs.google.com/document/d/1RLmkt9yY-lZTg2CCAJTy8yJ9DmaayjJ4lCteLSJplOY/edit?usp=sharing',
+    url: '/docs/qa/rcbc-credit-qa.pdf',
+    preview: '/images/qa-reports/rcbc-credit-qa.jpg',
   },
   {
     title: 'Mediatrix QA Internal Testing',
     client: 'Mediatrix Homes',
-    url: 'https://docs.google.com/document/d/1IG80vBmibGWPmGDyscyHR0bnYbzKuDAxM9sMuPnb3vQ/edit?usp=sharing',
+    url: '/docs/qa/mediatrix-qa.pdf',
+    preview: '/images/qa-reports/mediatrix-qa.jpg',
   },
 ]

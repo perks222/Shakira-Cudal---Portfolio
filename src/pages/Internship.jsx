@@ -170,15 +170,26 @@ export default function Internship() {
               href={report.url}
               target="_blank"
               rel="noreferrer"
-              className="group flex min-h-48 flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
+              padded={false}
+              className="group flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
             >
-              <Label>QA Internal Testing</Label>
-              <div>
-                <h3 className="text-[24px] leading-snug">{report.client}</h3>
-                <p className="mt-3 text-[15px] font-medium text-accent">
-                  Open report{' '}
-                  <span className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-                </p>
+              <div className="overflow-hidden border-b border-line bg-white">
+                <img
+                  src={report.preview}
+                  alt={`Cover page of the ${report.title} report`}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="flex flex-1 flex-col justify-between gap-4 p-6">
+                <Label>QA Internal Testing</Label>
+                <div>
+                  <h3 className="text-[24px] leading-snug">{report.client}</h3>
+                  <p className="mt-3 text-[15px] font-medium text-accent">
+                    Open report{' '}
+                    <span className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                  </p>
+                </div>
               </div>
             </Card>
           ))}
