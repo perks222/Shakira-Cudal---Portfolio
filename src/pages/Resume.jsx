@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { profile } from '../data/profile.js'
 import { summary, education, experience, skills } from '../data/resume.js'
 import { projects } from '../data/projects.js'
@@ -11,6 +12,53 @@ import TextLink from '../components/ui/TextLink.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import Emphasis from '../components/ui/Emphasis.jsx'
 import { useTone } from '../components/ui/tone.js'
+
+// Page images of public/docs/cudal-resume.pdf. Re-render them when the PDF changes.
+const resumePages = ['/images/resume/resume-page-1.jpg', '/images/resume/resume-page-2.jpg']
+
+// One-page-at-a-time preview of the PDF, with arrows to switch pages.
+// Clicking the page opens the full PDF.
+function ResumePreview() {
+  const [page, setPage] = useState(0)
+  const last = resumePages.length - 1
+  const arrow =
+    'grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-line bg-card text-base transition-colors hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-30'
+
+  return (
+    <figure className="rounded-[24px] border border-line bg-paper-alt p-4 sm:p-5 print:hidden">
+      <a
+        href={profile.resumeUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="group relative block overflow-hidden rounded-xl border border-line bg-white shadow-[0_12px_32px_-16px_rgba(0,0,0,0.25)]"
+      >
+        <img
+          src={resumePages[page]}
+          alt={`Resume page ${page + 1} of ${resumePages.length}. Opens the PDF.`}
+          className="aspect-[8.5/11] w-full object-cover object-top"
+        />
+        <span className="absolute inset-x-0 bottom-0 bg-ink/80 py-2.5 text-center text-sm font-medium text-paper opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+          Open full PDF ↗
+        </span>
+      </a>
+      <figcaption className="mt-4 flex items-center justify-between">
+        <button type="button" className={arrow} onClick={() => setPage(page - 1)} disabled={page === 0} aria-label="Previous page">
+          ←
+        </button>
+        <span className="label-mono tabular-nums" aria-live="polite">
+          Page {page + 1} / {resumePages.length}
+        </span>
+        <button type="button" className={arrow} onClick={() => setPage(page + 1)} disabled={page === last} aria-label="Next page">
+          →
+        </button>
+      </figcaption>
+      {/* Preload the other pages so switching is instant. */}
+      {resumePages.map((src) => (
+        <link key={src} rel="preload" as="image" href={src} />
+      ))}
+    </figure>
+  )
+}
 
 // One resume entry card: title + date, organization, then bullets.
 function Entry({ title, meta, org, orgSize = 'text-sm', logo, eyebrow, children }) {
@@ -52,26 +100,40 @@ export default function Resume() {
 
   return (
     <>
-      <header className="bg-paper pt-16 pb-14 sm:pt-24 sm:pb-[72px] print:pt-0 print:pb-4">
+      <header className="bg-paper pt-16 pb-16 sm:pt-24 sm:pb-[88px] print:pt-0 print:pb-4">
         <Container>
-          <Reveal>
-            <p className="label-mono mb-5 print:hidden">Electronic Resume</p>
-            <h1 className="text-[44px] leading-[1.02] sm:text-[64px] print:text-3xl">
-              <Emphasis text={profile.name} />
-            </h1>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-muted print:mt-2">
-              <li>{profile.phone}</li>
-              <li>
-                <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
-              </li>
-              <li>
-                <TextLink href={profile.linkedin}>{linkedinLabel}</TextLink>
-              </li>
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3 print:hidden">
-              <Button href={profile.resumeUrl}>Open PDF version ↗</Button>
-            </div>
-          </Reveal>
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16 print:block">
+            <Reveal>
+              <p className="label-mono mb-5 print:hidden">Electronic Resume</p>
+              <h1 className="text-[44px] leading-[1.02] sm:text-[64px] print:text-3xl">
+                <Emphasis text={profile.name} />
+              </h1>
+
+              <dl className="mt-10 max-w-md border-t border-line text-[15px] print:mt-2 print:border-0">
+                {[
+                  ['Phone', profile.phone],
+                  ['Email', <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>],
+                  ['LinkedIn', <TextLink href={profile.linkedin}>{linkedinLabel}</TextLink>],
+                ].map(([term, value]) => (
+                  <div key={term} className="grid grid-cols-[6rem_1fr] items-baseline gap-4 border-b border-line py-3.5 print:border-0 print:py-0.5">
+                    <dt className="label-mono">{term}</dt>
+                    <dd className="min-w-0 break-words text-ink-soft">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-8 flex flex-col items-start gap-3 print:hidden">
+                <Button href={profile.resumeUrl}>Open PDF version ↗</Button>
+                <Button href={profile.resumeUrl} download="Cudal-Princess-Shakira-Resume.pdf" variant="secondary">
+                  Download resume (PDF) ↓
+                </Button>
+              </div>
+            </Reveal>
+
+            <Reveal className="mx-auto w-full max-w-[400px] lg:mx-0">
+              <ResumePreview />
+            </Reveal>
+          </div>
         </Container>
       </header>
 

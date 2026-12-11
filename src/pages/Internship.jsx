@@ -194,6 +194,11 @@ export default function Internship() {
             </Card>
           ))}
         </div>
+        <p className="mt-8 max-w-3xl border-l-2 border-accent pl-4 text-sm leading-relaxed text-muted">
+          <span className="font-medium text-ink-soft">Note:</span> I included these reports only as samples of my QA
+          work. They appear solely in this digital portfolio for my practicum and are not shared or used for any other
+          purpose.
+        </p>
       </Section>
     </>
   )

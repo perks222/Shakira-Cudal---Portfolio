@@ -12,8 +12,8 @@ const styles = {
 }
 
 // Internal page: <Button to="/resume">. External link or file: <Button href="...">.
-// Action: <Button onClick={...}>.
-export default function Button({ to, href, onClick, variant = 'primary', external = true, className = '', children }) {
+// Action: <Button onClick={...}>. File download: <Button href="/file.pdf" download="name.pdf">.
+export default function Button({ to, href, download, onClick, variant = 'primary', external = true, className = '', children }) {
   const classes = `${base} ${styles[variant]} ${className}`
 
   if (onClick) {
@@ -33,7 +33,11 @@ export default function Button({ to, href, onClick, variant = 'primary', externa
   }
 
   return (
-    <a href={href} {...(external && { target: '_blank', rel: 'noreferrer' })} className={classes}>
+    <a
+      href={href}
+      {...(download ? { download } : external && { target: '_blank', rel: 'noreferrer' })}
+      className={classes}
+    >
       {children}
     </a>
   )
