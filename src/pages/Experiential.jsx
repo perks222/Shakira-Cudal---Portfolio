@@ -6,22 +6,25 @@ import Label from '../components/ui/Label.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import Button from '../components/ui/Button.jsx'
 
+// Photos show uncropped at their own shape. `caption` is optional; `alt` describes the image.
 function Photos({ photos }) {
   if (photos.length === 0) return null
 
   return (
-    <div className="card-grid mt-5">
+    <div className={photos.length === 1 ? '' : 'grid gap-5 sm:grid-cols-2'}>
       {photos.map((photo) => (
         <Card as="figure" key={photo.src} padded={false}>
           <a href={photo.src} target="_blank" rel="noreferrer" className="block overflow-hidden">
             <img
               src={photo.src}
-              alt={photo.caption}
+              alt={photo.alt ?? photo.caption ?? ''}
+              width={photo.width}
+              height={photo.height}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+              className="block h-auto w-full transition-transform duration-500 hover:scale-[1.02]"
             />
           </a>
-          <figcaption className="px-5 py-4 text-sm text-muted">{photo.caption}</figcaption>
+          {photo.caption && <figcaption className="px-5 py-4 text-sm text-muted">{photo.caption}</figcaption>}
         </Card>
       ))}
     </div>
@@ -49,9 +52,11 @@ function Experience({ item, number, tone }) {
         </Reveal>
 
         <div className="space-y-5">
+          <Photos photos={item.photos} />
+
           {item.description && (
             <Reveal>
-              <p className="text-[19px] leading-relaxed">{item.description}</p>
+              <p className="text-base leading-relaxed text-ink-soft">{item.description}</p>
             </Reveal>
           )}
 
@@ -81,7 +86,6 @@ function Experience({ item, number, tone }) {
         </div>
       </div>
 
-      <Photos photos={item.photos} />
     </Section>
   )
 }

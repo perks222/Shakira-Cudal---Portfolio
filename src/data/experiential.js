@@ -1,6 +1,7 @@
 // Experiential Learning (/experiential).
 // `photos`: add images saved in public/images/experiential/, e.g.
-//   { src: '/images/experiential/ad-astra-team.jpg', caption: 'The Ad Astra team, 2025' }
+//   { src: '/images/experiential/photo.jpg', alt: 'What the photo shows', width: 1600, height: 1066 }
+//   Add `caption` to show text under the photo.
 export const experiences = [
   {
     id: 'ad-astra',
@@ -27,18 +28,19 @@ export const experiences = [
     ],
     learned:
       'Ad Astra was where I learned to work with people who think differently from me. Starting as a staffer showed me how the work gets done; leading as Managing Editor taught me how to connect editors, customer support and web developers so that everyone moves toward the same deadline.',
-    photos: [],
+    photos: [{ src: '/images/experiential/ad-astra-team.jpg', alt: 'The Ad Astra team posing together on stage', width: 1600, height: 1066 }],
   },
   {
     id: 'kalinga',
-    name: 'Kalinga Outreach Program',
+    name: 'Kalinga SPU Outreach Program',
     kind: 'Volunteer work',
     context: 'Community outreach',
     period: null,
     roles: [],
-    description: 'Took part in the Kalinga Outreach Program as a volunteer, spending time with and serving the community.',
+    description:
+      'The Student Publications Unit (SPU) Kalinga Outreach Program is a project initiated by SPU and its student-journalists to impart basic knowledge in basic journalism skills and practices to the young students of the Magsilay community in the Kalinga Province through seminars and workshops. These range from News Writing, Sports Writing, Feature Writing, Editorial Writing, to other forms indulged in the publications such as Marketing, Art and Design, and Layout.',
     learned:
       'Outreach taught me empathy. Listening to people whose lives were different from mine made me slower to judge and more patient, and it made me a better teammate. In QA, it reminds me that behind every website is a real person who just needs it to work.',
-    photos: [],
+    photos: [{ src: '/images/experiential/kalinga-outreach.jpg', alt: 'Students of Magsilay Elementary School holding school bags and supplies from the outreach', width: 1400, height: 1050 }],
   },
 ]
